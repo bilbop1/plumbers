@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTA from '@/components/CTA.astro';
+
+const phone = "+1-985-555-0123";
+
+const service = {
+  title: "Leak Repair Services",
+  metaTitle: "Leak Repair North Shore Louisiana | Expert Leak Detection",
+  metaDescription: "Professional leak detection and repair in North Shore Louisiana. Prevent water damage with expert service. Serving Covington, Mandeville, Hammond. Call for free estimate!",
+  keywords: ["leak repair north shore louisiana", "water leak detection covington", "pipe leak repair mandeville", "plumbing leak hammond la"]
+};
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription} keywords={service.keywords}>
+  <section class="service-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/#services">Services</a>
+        <span>›</span>
+        <span>{service.title}</span>
+      </nav>
+      
+      <h1>{service.title} in North Shore Louisiana</h1>
+      <p class="hero-subtitle">Expert leak detection and repair to protect your home from water damage. Fast service across Covington, Mandeville, Hammond, and all of North Shore Louisiana.</p>
+      
+      <a href={`tel:${phone}`} class="cta-button large">Call Now: {phone}</a>
+    </div>
+  </section>
+  
+  <section class="service-content section">
+    <div class="container content-grid">
+      <div class="main-content">
+        <h2>Professional Leak Detection & Repair</h2>
+        <p>Water leaks can cause extensive damage to your home if left unchecked. From obvious dripping faucets to hidden slab leaks, our licensed plumbers have the expertise and equipment to find and fix any leak quickly and efficiently.</p>
+        
+        <h3>Signs You May Have a Water Leak</h3>
+        <ul class="check-list">
+          <li>Unexplained increase in water bills</li>
+          <li>Sound of running water when no fixtures are on</li>
+          <li>Wet spots on walls, ceilings, or floors</li>
+          <li>Musty odors or visible mold growth</li>
+          <li>Low water pressure throughout the house</li>
+          <li>Warm spots on floor (possible hot water leak)</li>
+          <li>Foundation cracks or shifting</li>
+        </ul>
+        
+        <h3>Our Leak Repair Services</h3>
+        <ul class="check-list">
+          <li>Electronic leak detection</li>
+          <li>Slab leak repair</li>
+          <li>Pipe leak repair and replacement</li>
+          <li>Faucet and fixture leaks</li>
+          <li>Toilet leaks and running toilets</li>
+          <li>Water heater leaks</li>
+          <li>Supply line repairs</li>
+        </ul>
+      </div>
+      
+      <aside class="sidebar">
+        <div class="cta-card">
+          <h3>Suspect a Leak?</h3>
+          <p>Don't wait—water damage adds up fast!</p>
+          <a href={`tel:${phone}`} class="cta-button">{phone}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  
+  <CTA phone={phone} variant="accent" />
+</BaseLayout>
+
+<style>
+  .service-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+    padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+  }
+  
+  .breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+  }
+  
+  .breadcrumb a { color: white; }
+  
+  .service-hero h1 {
+    color: white;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: var(--spacing-xl);
+    max-width: 600px;
+  }
+  
+  .service-content { background: white; }
+  
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  @media (min-width: 1024px) {
+    .content-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  .main-content h2 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .main-content h3 {
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .main-content p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+  }
+  
+  .cta-card {
+    background: var(--color-accent);
+    color: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    position: sticky;
+    top: 100px;
+  }
+  
+  .cta-card h3 { color: white; margin-bottom: var(--spacing-sm); }
+  .cta-card p { opacity: 0.9; margin-bottom: var(--spacing-lg); }
+  .cta-card .cta-button { background: white; color: var(--color-accent-dark); width: 100%; }
+</style>

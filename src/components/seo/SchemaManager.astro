@@ -1,0 +1,130 @@
+---
+import type { City } from '../../data/locations';
+import type { Service } from '../../data/services';
+
+interface Props {
+  type: 'home' | 'service-location' | 'blog' | 'generic';
+  data?: {
+    service?: Service;
+    city?: City;
+    faq?: { question: string; answer: string }[];
+    breadcrumbs?: { name: string; item: string }[];
+    article?: any;
+  };
+}
+
+const { type, data } = Astro.props;
+
+// Default Business Info (Single Source of Truth)
+const businessInfo = {
+  name: "North Shore Emergency Plumbing",
+  url: "https://emergency-plumber-northshore-la.com",
+  logo: "https://emergency-plumber-northshore-la.com/images/logo.png",
+  phone: "+1-985-555-0123",
+  address: {
+    streetAddress: "Service Area", // Virtual office for service area business
+    addressLocality: "Covington",
+    addressRegion: "LA",
+    postalCode: "70433",
+    addressCountry: "US"
+  },
+  geo: {
+    latitude: 30.4755,
+    longitude: -90.1009
+  },
+  priceRange: "$$"
+};
+
+const schemas = [];
+
+// 1. Organization Schema (Always present)
+schemas.push({
+  "@context": "https://schema.org",
+  "@type": "PlumbingService", // More specific than Organization
+  "name": businessInfo.name,
+  "url": businessInfo.url,
+  "logo": businessInfo.logo,
+  "telephone": businessInfo.phone,
+  "priceRange": businessInfo.priceRange,
+  "address": {
+    "@type": "PostalAddress",
+    ...businessInfo.address
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Covington" },
+    { "@type": "City", "name": "Mandeville" },
+    { "@type": "City", "name": "Slidell" },
+    { "@type": "City", "name": "Hammond" }
+  ]
+});
+
+// 2. Service + Location Specific Schema
+if (type === 'service-location' && data?.service && data?.city) {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": data.service.name,
+    "provider": {
+      "@type": "PlumbingService",
+      "name": businessInfo.name
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": data.city.name,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": data.city.name,
+        "addressRegion": "LA"
+      }
+    },
+    "description": data.service.shortDescription,
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Plumbing Services",
+        "itemListElement": [
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": data.service.name
+                }
+            }
+        ]
+    }
+  });
+}
+
+// 3. FAQ Schema
+if (data?.faq && data.faq.length > 0) {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": data.faq.map(item => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
+  });
+}
+
+// 4. Breadcrumb Schema
+if (data?.breadcrumbs && data.breadcrumbs.length > 0) {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": data.breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": crumb.name,
+      "item": crumb.item.startsWith('http') ? crumb.item : `${businessInfo.url}${crumb.item}`
+    }))
+  });
+}
+---
+
+{schemas.map(schema => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

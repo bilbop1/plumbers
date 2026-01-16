@@ -1,0 +1,119 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTA from '@/components/CTA.astro';
+
+const phone = "+1-985-555-0123";
+
+const service = {
+  title: "Sump Pump Services",
+  metaTitle: "Sump Pump Repair & Installation North Shore Louisiana",
+  metaDescription: "Expert sump pump installation, repair, and maintenance in North Shore Louisiana. Protect your home from flooding. Serving Covington, Mandeville, Hammond.",
+  keywords: ["sump pump repair north shore louisiana", "sump pump installation covington", "basement flooding mandeville", "sump pump service hammond la"]
+};
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription} keywords={service.keywords}>
+  <section class="service-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/#services">Services</a>
+        <span>›</span>
+        <span>{service.title}</span>
+      </nav>
+      
+      <h1>{service.title} in North Shore Louisiana</h1>
+      <p class="hero-subtitle">Protect your home from flooding with expert sump pump installation, repair, and maintenance. Essential for Louisiana's heavy rainfall seasons.</p>
+      
+      <a href={`tel:${phone}`} class="cta-button large">Call Now: {phone}</a>
+    </div>
+  </section>
+  
+  <section class="service-content section">
+    <div class="container content-grid">
+      <div class="main-content">
+        <h2>Complete Sump Pump Services</h2>
+        <p>Living in North Shore Louisiana means dealing with heavy rains and the risk of flooding. A properly functioning sump pump is your home's first line of defense against water damage. We provide comprehensive sump pump services to keep your home dry.</p>
+        
+        <h3>Our Sump Pump Services</h3>
+        <ul class="check-list">
+          <li>New sump pump installation</li>
+          <li>Sump pump repair</li>
+          <li>Sump pump replacement</li>
+          <li>Battery backup systems</li>
+          <li>Annual maintenance</li>
+          <li>Emergency sump pump service</li>
+          <li>Sump pit installation</li>
+        </ul>
+        
+        <h3>Signs Your Sump Pump Needs Service</h3>
+        <ul class="check-list">
+          <li>Pump running constantly</li>
+          <li>Pump not turning on during rain</li>
+          <li>Strange noises from the pump</li>
+          <li>Water in basement despite pump</li>
+          <li>Pump cycling on and off frequently</li>
+          <li>Visible rust or corrosion</li>
+          <li>Pump is over 10 years old</li>
+        </ul>
+        
+        <h3>Battery Backup: Essential Protection</h3>
+        <p>Power outages often occur during the same storms that create flooding conditions. A battery backup system ensures your sump pump keeps working even when the power goes out—when you need it most.</p>
+      </div>
+      
+      <aside class="sidebar">
+        <div class="cta-card">
+          <h3>Sump Pump Problems?</h3>
+          <p>Don't wait for a flood—call now!</p>
+          <a href={`tel:${phone}`} class="cta-button">{phone}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  
+  <CTA phone={phone} variant="accent" />
+</BaseLayout>
+
+<style>
+  .service-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+    padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+  }
+  
+  .breadcrumb { font-size: 0.875rem; margin-bottom: var(--spacing-lg); opacity: 0.9; }
+  .breadcrumb a { color: white; }
+  .service-hero h1 { color: white; margin-bottom: var(--spacing-md); }
+  .hero-subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: var(--spacing-xl); max-width: 600px; }
+  
+  .service-content { background: white; }
+  
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  @media (min-width: 1024px) {
+    .content-grid { grid-template-columns: 2fr 1fr; }
+  }
+  
+  .main-content h2 { color: var(--color-primary-dark); margin-bottom: var(--spacing-lg); }
+  .main-content h3 { margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md); }
+  .main-content p { color: var(--color-text-light); line-height: 1.8; }
+  
+  .cta-card {
+    background: var(--color-accent);
+    color: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    position: sticky;
+    top: 100px;
+  }
+  
+  .cta-card h3 { color: white; margin-bottom: var(--spacing-sm); }
+  .cta-card p { opacity: 0.9; margin-bottom: var(--spacing-lg); }
+  .cta-card .cta-button { background: white; color: var(--color-accent-dark); width: 100%; }
+</style>

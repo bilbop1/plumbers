@@ -1,0 +1,214 @@
+---
+interface Testimonial {
+  name: string;
+  location: string;
+  rating: number;
+  text: string;
+  service: string;
+}
+
+const testimonials: Testimonial[] = [
+  {
+    name: "Michael R.",
+    location: "Covington, LA",
+    rating: 5,
+    text: "Burst pipe at 2 AM and they were here within 30 minutes. Saved our home from major water damage. Can't thank them enough!",
+    service: "Emergency Plumbing"
+  },
+  {
+    name: "Sarah T.",
+    location: "Mandeville, LA",
+    rating: 5,
+    text: "Professional, honest, and fairly priced. They fixed our water heater the same day we called. Highly recommend!",
+    service: "Water Heater Repair"
+  },
+  {
+    name: "David L.",
+    location: "Hammond, LA",
+    rating: 5,
+    text: "We had a stubborn drain clog that other plumbers couldn't fix. These guys used their camera equipment, found the problem, and had it cleared in no time.",
+    service: "Drain Cleaning"
+  },
+  {
+    name: "Jennifer M.",
+    location: "Ponchatoula, LA",
+    rating: 5,
+    text: "After the heavy rains our sump pump failed. They came out right away and installed a new, more reliable system. No flooding since!",
+    service: "Sump Pump Service"
+  },
+  {
+    name: "Robert K.",
+    location: "Madisonville, LA",
+    rating: 5,
+    text: "Found a leak under our foundation. They were able to locate it precisely and fix it without tearing up your whole yard. Great work!",
+    service: "Leak Repair"
+  },
+  {
+    name: "Lisa H.",
+    location: "Slidell, LA",
+    rating: 5,
+    text: "Best plumbing service on the North Shore. Fair prices, quality work, and they always clean up after themselves. Our go-to plumber!",
+    service: "General Plumbing"
+  }
+];
+
+const renderStars = (rating: number) => {
+  return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+};
+---
+
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-success">Customer Reviews</span>
+      <h2>What Our North Shore Customers Say</h2>
+      <p>Don't just take our word for it. See why homeowners across Covington, Mandeville, Hammond, and the North Shore trust us with their plumbing needs.</p>
+    </div>
+    
+    <div class="testimonials-grid grid grid-3">
+      {testimonials.map(testimonial => (
+        <div class="testimonial-card card">
+          <div class="testimonial-rating" aria-label={`${testimonial.rating} out of 5 stars`}>
+            {renderStars(testimonial.rating)}
+          </div>
+          <blockquote class="testimonial-text">
+            "{testimonial.text}"
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              {testimonial.name.charAt(0)}
+            </div>
+            <div class="author-info">
+              <strong>{testimonial.name}</strong>
+              <span>{testimonial.location}</span>
+            </div>
+          </div>
+          <span class="testimonial-service">{testimonial.service}</span>
+        </div>
+      ))}
+    </div>
+    
+    <div class="testimonials-cta">
+      <div class="aggregate-rating">
+        <span class="big-rating">5.0</span>
+        <div class="rating-details">
+          <span class="stars">★★★★★</span>
+          <span class="review-count">Based on 150+ reviews</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: white;
+  }
+  
+  .testimonials-grid {
+    margin-top: var(--spacing-xl);
+  }
+  
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .testimonial-rating {
+    color: #f59e0b;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+  
+  .testimonial-text {
+    font-style: italic;
+    color: var(--color-text);
+    line-height: 1.7;
+    flex-grow: 1;
+    margin: 0;
+  }
+  
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  
+  .author-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .author-info strong {
+    color: var(--color-text);
+  }
+  
+  .author-info span {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+  
+  .testimonial-service {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    background: var(--color-bg);
+    color: var(--color-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+  }
+  
+  .testimonials-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-2xl);
+    padding-top: var(--spacing-2xl);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .aggregate-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    background: var(--color-bg);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+  }
+  
+  .big-rating {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+  
+  .rating-details {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .rating-details .stars {
+    color: #f59e0b;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+  
+  .review-count {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+</style>

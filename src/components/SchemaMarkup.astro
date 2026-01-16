@@ -1,0 +1,212 @@
+---
+const businessInfo = {
+  name: "North Shore Emergency Plumbing",
+  phone: "+1-985-555-0123",
+  email: "info@northshoreplumbing.com",
+  address: {
+    streetAddress: "Service Area",
+    addressLocality: "Covington",
+    addressRegion: "LA",
+    postalCode: "70433",
+    addressCountry: "US"
+  },
+  geo: {
+    latitude: 30.4755,
+    longitude: -90.1009
+  },
+  url: "https://emergency-plumber-northshore-la.com",
+  logo: "https://emergency-plumber-northshore-la.com/images/logo.png",
+  image: "https://emergency-plumber-northshore-la.com/images/hero/plumbing-hero.jpg",
+  priceRange: "$$",
+  openingHours: [
+    "Mo-Fr 07:00-18:00",
+    "Sa 08:00-16:00"
+  ],
+  serviceArea: [
+    "Covington, LA",
+    "Mandeville, LA",
+    "Madisonville, LA",
+    "Hammond, LA",
+    "Ponchatoula, LA",
+    "Slidell, LA",
+    "Abita Springs, LA"
+  ],
+  services: [
+    { name: "Emergency Plumbing", description: "24/7 emergency plumbing services for burst pipes, major leaks, and flooding." },
+    { name: "Leak Repair", description: "Expert leak detection and repair services to prevent water damage." },
+    { name: "Water Heater Repair", description: "Water heater installation, repair, and maintenance for tank and tankless systems." },
+    { name: "Drain Cleaning", description: "Professional drain cleaning, clog removal, and hydro-jetting services." },
+    { name: "Sump Pump Service", description: "Sump pump installation, repair, and maintenance to prevent basement flooding." }
+  ],
+  aggregateRating: {
+    ratingValue: "5.0",
+    reviewCount: "150"
+  }
+};
+
+// LocalBusiness Schema
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "@id": businessInfo.url,
+  "name": businessInfo.name,
+  "image": businessInfo.image,
+  "logo": businessInfo.logo,
+  "url": businessInfo.url,
+  "telephone": businessInfo.phone,
+  "email": businessInfo.email,
+  "priceRange": businessInfo.priceRange,
+  "address": {
+    "@type": "PostalAddress",
+    ...businessInfo.address
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": businessInfo.geo.latitude,
+    "longitude": businessInfo.geo.longitude
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "07:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:00",
+      "closes": "16:00"
+    }
+  ],
+  "areaServed": businessInfo.serviceArea.map(area => ({
+    "@type": "City",
+    "name": area
+  })),
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": businessInfo.aggregateRating.ratingValue,
+    "reviewCount": businessInfo.aggregateRating.reviewCount
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Plumbing Services",
+    "itemListElement": businessInfo.services.map(service => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service.name,
+        "description": service.description
+      }
+    }))
+  },
+  "sameAs": []
+};
+
+// Service Schema for each service
+const serviceSchemas = businessInfo.services.map(service => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": service.name,
+  "provider": {
+    "@type": "Plumber",
+    "name": businessInfo.name,
+    "telephone": businessInfo.phone
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Louisiana"
+  },
+  "description": service.description
+}));
+
+// Organization Schema
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": businessInfo.name,
+  "url": businessInfo.url,
+  "logo": businessInfo.logo,
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": businessInfo.phone,
+    "contactType": "customer service",
+    "areaServed": "US",
+    "availableLanguage": "English"
+  }
+};
+
+// Breadcrumb Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": businessInfo.url
+    }
+  ]
+};
+
+// FAQ Schema (for homepage)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you offer 24/7 emergency plumbing services in North Shore Louisiana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! We provide 24/7 emergency plumbing services across the entire North Shore area including Covington, Mandeville, Hammond, Ponchatoula, Madisonville, and all surrounding communities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can you respond to a plumbing emergency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For true emergencies, we typically arrive within 30-60 minutes depending on your location in the North Shore area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas do you serve in Louisiana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We serve the entire North Shore of Louisiana including Covington, Mandeville, Madisonville, Hammond, Ponchatoula, Slidell, Abita Springs, Folsom, and all surrounding areas in St. Tammany and Tangipahoa parishes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your plumbers licensed and insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. All our plumbers are fully licensed, bonded, and insured in the state of Louisiana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide free estimates for plumbing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer free estimates for most plumbing services. For emergency calls, we provide upfront pricing before any work begins."
+      }
+    }
+  ]
+};
+
+const allSchemas = [
+  localBusinessSchema,
+  organizationSchema,
+  breadcrumbSchema,
+  faqSchema,
+  ...serviceSchemas
+];
+---
+
+{allSchemas.map(schema => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

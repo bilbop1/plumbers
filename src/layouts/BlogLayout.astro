@@ -1,0 +1,318 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { type CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, author, image, keywords } = post.data;
+
+const formattedDate = new Date(pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+const formattedUpdateDate = updatedDate ? new Date(updatedDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+}) : null;
+
+const phone = "+1-985-555-0123";
+---
+
+<BaseLayout 
+  title={`${title} | North Shore Emergency Plumbing Blog`}
+  description={description}
+  keywords={keywords}
+  ogImage={image}
+>
+  <article class="blog-post">
+    <header class="post-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="/blog">Blog</a>
+          <span aria-hidden="true">›</span>
+          <span>{title}</span>
+        </nav>
+        
+        <h1>{title}</h1>
+        
+        <div class="post-meta">
+          <span class="author">By {author}</span>
+          <span class="separator">•</span>
+          <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+          {formattedUpdateDate && (
+            <>
+              <span class="separator">•</span>
+              <span class="updated">Updated: {formattedUpdateDate}</span>
+            </>
+          )}
+        </div>
+        
+        {image && (
+          <img 
+            src={image} 
+            alt={title}
+            class="featured-image"
+            loading="eager"
+          />
+        )}
+      </div>
+    </header>
+    
+    <div class="container post-container">
+      <div class="post-content">
+        <slot />
+      </div>
+      
+      <aside class="post-sidebar">
+        <div class="cta-box">
+          <h3>Need Emergency Plumbing?</h3>
+          <p>Available 24/7 across North Shore Louisiana</p>
+          <a href={`tel:${phone}`} class="cta-button">
+            Call Now: {phone}
+          </a>
+        </div>
+        
+        <div class="services-box">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="/services/emergency-plumbing">Emergency Plumbing</a></li>
+            <li><a href="/services/leak-repair">Leak Repair</a></li>
+            <li><a href="/services/water-heater-repair">Water Heater Repair</a></li>
+            <li><a href="/services/drain-cleaning">Drain Cleaning</a></li>
+            <li><a href="/services/sump-pump-service">Sump Pump Service</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    
+    <section class="post-cta">
+      <div class="container">
+        <h2>Get Professional Plumbing Help Today</h2>
+        <p>Serving Covington, Mandeville, Hammond, Ponchatoula & all of North Shore Louisiana</p>
+        <a href={`tel:${phone}`} class="cta-button large">Call {phone}</a>
+      </div>
+    </section>
+  </article>
+  
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": title,
+    "description": description,
+    "image": image,
+    "author": {
+      "@type": "Person",
+      "name": author
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "North Shore Emergency Plumbing",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "/images/logo.png"
+      }
+    },
+    "datePublished": pubDate.toISOString(),
+    "dateModified": (updatedDate || pubDate).toISOString(),
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": Astro.url.href
+    }
+  })} />
+</BaseLayout>
+
+<style>
+  .blog-post {
+    background: var(--color-bg);
+  }
+  
+  .post-header {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+    padding: 3rem 0;
+  }
+  
+  .breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+  
+  .breadcrumb a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  
+  .breadcrumb span[aria-hidden] {
+    margin: 0 0.5rem;
+  }
+  
+  .post-header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0 0 1rem;
+    line-height: 1.2;
+  }
+  
+  .post-meta {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+  }
+  
+  .separator {
+    margin: 0 0.25rem;
+  }
+  
+  .featured-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 2rem;
+  }
+  
+  .post-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 0;
+  }
+  
+  @media (min-width: 768px) {
+    .post-container {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  .post-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  
+  .post-content :global(h2) {
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem;
+    color: var(--color-primary-dark);
+  }
+  
+  .post-content :global(h3) {
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.75rem;
+    color: var(--color-text);
+  }
+  
+  .post-content :global(p) {
+    margin-bottom: 1.25rem;
+  }
+  
+  .post-content :global(ul), 
+  .post-content :global(ol) {
+    margin: 1rem 0 1.5rem 1.5rem;
+  }
+  
+  .post-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  
+  .post-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .cta-box,
+  .services-box {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .cta-box {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+    color: white;
+    text-align: center;
+  }
+  
+  .cta-box h3 {
+    margin: 0 0 0.5rem;
+  }
+  
+  .cta-box p {
+    margin: 0 0 1rem;
+    opacity: 0.9;
+  }
+  
+  .cta-box .cta-button {
+    background: white;
+    color: var(--color-accent-dark);
+    width: 100%;
+  }
+  
+  .services-box h4 {
+    margin: 0 0 1rem;
+    color: var(--color-primary-dark);
+  }
+  
+  .services-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .services-box li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .services-box li:last-child {
+    border-bottom: none;
+  }
+  
+  .services-box a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  
+  .services-box a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+  
+  .post-cta {
+    background: var(--color-primary-dark);
+    color: white;
+    text-align: center;
+    padding: 3rem 0;
+  }
+  
+  .post-cta h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+  }
+  
+  .post-cta p {
+    margin: 0 0 1.5rem;
+    opacity: 0.9;
+  }
+  
+  .cta-button.large {
+    font-size: 1.25rem;
+    padding: 1rem 2.5rem;
+  }
+</style>

@@ -1,0 +1,18 @@
+{
+  "name": "rank-to-rent-emergency-plumbing-north-shore-la",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.2.0",
+    "wrangler": "^3.0.0"
+  }
+}

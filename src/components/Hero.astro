@@ -1,0 +1,260 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  phone: string;
+  backgroundImage?: string;
+}
+
+const { 
+  title, 
+  subtitle, 
+  phone,
+  backgroundImage = '/images/hero/plumbing-hero.jpg'
+} = Astro.props;
+---
+
+<section class="hero" id="main-content">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="hero-badge">24/7 Emergency Service</span>
+      <h1>{title}</h1>
+      <p class="hero-subtitle">{subtitle}</p>
+      
+      <div class="hero-cta">
+        <a href={`tel:${phone}`} class="cta-button large">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Call Now: {phone}
+        </a>
+        <a href="/services/emergency-plumbing" class="btn-outline">View Services</a>
+      </div>
+      
+      <div class="hero-trust">
+        <div class="trust-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Licensed & Insured</span>
+        </div>
+        <div class="trust-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Fast Response Time</span>
+        </div>
+        <div class="trust-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>5-Star Rated</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-form">
+      <div class="form-card">
+        <h2>Get a Free Quote</h2>
+        <p>Fast response for all plumbing emergencies</p>
+        <form>
+          <div class="form-group">
+            <label for="name" class="sr-only">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone-input" class="sr-only">Phone Number</label>
+            <input type="tel" id="phone-input" name="phone" placeholder="Phone Number" required>
+          </div>
+          <div class="form-group">
+            <label for="service" class="sr-only">Service Needed</label>
+            <select id="service" name="service" required>
+              <option value="">Select Service</option>
+              <option value="emergency">Emergency Plumbing</option>
+              <option value="leak">Leak Repair</option>
+              <option value="water-heater">Water Heater</option>
+              <option value="drain">Drain Cleaning</option>
+              <option value="sump-pump">Sump Pump</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <button type="submit" class="cta-button full-width">Request Quote</button>
+        </form>
+        <p class="form-disclaimer">No obligation • Free estimates • Same-day service</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: url('/images/hero/pattern.svg') repeat;
+    opacity: 0.1;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+    padding: var(--spacing-2xl) var(--spacing-md);
+  }
+  
+  @media (min-width: 1024px) {
+    .hero-content {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      padding: var(--spacing-3xl) var(--spacing-xl);
+    }
+  }
+  
+  .hero-text {
+    color: white;
+  }
+  
+  .hero-badge {
+    display: inline-block;
+    background: var(--color-accent);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-lg);
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+  
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: white;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.1;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: var(--spacing-xl);
+    max-width: 500px;
+  }
+  
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .hero-cta .cta-button.large {
+    font-size: 1.125rem;
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+  
+  .hero-cta .btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+  
+  .hero-cta .btn-outline:hover {
+    background: white;
+    color: var(--color-primary-dark);
+  }
+  
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+  }
+  
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  
+  .trust-item svg {
+    color: var(--color-success-light);
+  }
+  
+  .hero-form {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .form-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .form-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-primary-dark);
+  }
+  
+  .form-card > p {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast);
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+  }
+  
+  .full-width {
+    width: 100%;
+  }
+  
+  .form-disclaimer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin: var(--spacing-md) 0 0;
+  }
+</style>

@@ -1,0 +1,435 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTA from '@/components/CTA.astro';
+import FAQSection from '@/components/FAQSection.astro';
+
+const phone = "+1-985-555-0123";
+
+// Service data for Emergency Plumbing
+const service = {
+  title: "Emergency Plumbing Services",
+  slug: "emergency-plumbing",
+  metaTitle: "Emergency Plumber North Shore Louisiana | 24/7 Service",
+  metaDescription: "24/7 emergency plumbing services in North Shore Louisiana. Fast response for burst pipes, major leaks, and flooding. Serving Covington, Mandeville, Hammond. Call now!",
+  keywords: [
+    "emergency plumber north shore louisiana",
+    "24 hour plumber covington la",
+    "emergency plumbing mandeville",
+    "burst pipe repair hammond",
+    "after hours plumber ponchatoula"
+  ],
+  heroImage: "/images/services/emergency-plumbing.jpg"
+};
+
+const serviceSteps = [
+  { title: "Call Our Emergency Line", description: "Reach our 24/7 dispatch at any time. We answer immediately, day or night." },
+  { title: "Quick Assessment", description: "Describe your emergency and we'll dispatch the nearest available technician." },
+  { title: "Rapid Response", description: "Our plumber arrives within 30-60 minutes with a fully-stocked truck." },
+  { title: "Diagnose & Quote", description: "We assess the problem and provide upfront pricing before any work begins." },
+  { title: "Expert Repair", description: "Our licensed plumber completes the repair quickly and correctly." },
+  { title: "Final Inspection", description: "We verify everything works perfectly and clean up the work area." },
+  { title: "Follow-Up", description: "We check in to ensure you're completely satisfied with our service." }
+];
+
+const commonProblems = [
+  "Burst or frozen pipes",
+  "Major water leaks",
+  "Sewage backups",
+  "Overflowing toilets",
+  "No hot water",
+  "Gas leaks (we can help locate the issue)",
+  "Flooding from plumbing failures",
+  "Clogged main sewer line"
+];
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription} keywords={service.keywords}>
+  <section class="service-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#services">Services</a>
+        <span aria-hidden="true">›</span>
+        <span>{service.title}</span>
+      </nav>
+      
+      <div class="hero-content">
+        <span class="badge badge-accent">Available 24/7</span>
+        <h1>{service.title} in North Shore Louisiana</h1>
+        <p class="hero-subtitle">When plumbing emergencies strike, every minute counts. Our licensed emergency plumbers serve Covington, Mandeville, Hammond, Ponchatoula, and all of North Shore Louisiana with fast, professional service.</p>
+        
+        <div class="hero-cta">
+          <a href={`tel:${phone}`} class="cta-button large">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Call Now: {phone}
+          </a>
+        </div>
+        
+        <div class="trust-indicators">
+          <span>✓ 30-60 Min Response</span>
+          <span>✓ Licensed & Insured</span>
+          <span>✓ Upfront Pricing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="service-overview section">
+    <div class="container">
+      <div class="overview-grid">
+        <div class="overview-content">
+          <h2>Why Choose Our Emergency Plumbing Service?</h2>
+          <p>A plumbing emergency can happen at any time—burst pipes in the middle of the night, a sewage backup during a family gathering, or a major leak while you're at work. That's why North Shore Emergency Plumbing offers true 24/7 emergency service to homeowners across St. Tammany and Tangipahoa parishes.</p>
+          
+          <p>Our emergency plumbers are strategically located throughout the North Shore to ensure fast response times. When you call, you'll speak to a real person who will dispatch the nearest available technician immediately. We arrive with fully-stocked trucks, meaning most repairs can be completed in a single visit.</p>
+          
+          <h3>What Constitutes a Plumbing Emergency?</h3>
+          <ul class="check-list">
+            {commonProblems.map(problem => (
+              <li>{problem}</li>
+            ))}
+          </ul>
+        </div>
+        
+        <div class="overview-sidebar">
+          <div class="cta-card">
+            <h3>Need Help Now?</h3>
+            <p>Our emergency plumbers are standing by 24/7</p>
+            <a href={`tel:${phone}`} class="cta-button">{phone}</a>
+            <ul class="sidebar-features">
+              <li>✓ No extra charge for nights/weekends</li>
+              <li>✓ Upfront pricing—no surprises</li>
+              <li>✓ All work guaranteed</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="service-process section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Emergency Plumbing Process</h2>
+        <p>From your first call to final follow-up, here's what to expect</p>
+      </div>
+      
+      <div class="process-timeline">
+        {serviceSteps.map((step, index) => (
+          <div class="process-step">
+            <span class="step-number">{index + 1}</span>
+            <div class="step-content">
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <CTA phone={phone} variant="accent" />
+  
+  <section class="pricing section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Transparent Emergency Plumbing Pricing</h2>
+        <p>We believe in honest, upfront pricing—especially during stressful emergencies</p>
+      </div>
+      
+      <div class="pricing-info">
+        <div class="pricing-card">
+          <h3>Emergency Service Call</h3>
+          <p>Includes dispatch, travel, and initial diagnosis. Applied to final repair cost.</p>
+          <span class="price">Starting at $89</span>
+        </div>
+        
+        <div class="pricing-card">
+          <h3>Common Repairs</h3>
+          <p>Most emergency repairs range from $150-$500 depending on complexity.</p>
+          <span class="price">$150 - $500</span>
+        </div>
+        
+        <div class="pricing-card">
+          <h3>Major Repairs</h3>
+          <p>Extensive repairs like main line work or water heater replacement.</p>
+          <span class="price">Custom Quote</span>
+        </div>
+      </div>
+      
+      <p class="pricing-note">* All prices are estimates. Final pricing provided before work begins. No hidden fees ever.</p>
+    </div>
+  </section>
+  
+  <section class="related-services section bg-light">
+    <div class="container">
+      <h2>Related Plumbing Services</h2>
+      <div class="services-links">
+        <a href="/services/leak-repair">Leak Repair →</a>
+        <a href="/services/water-heater-repair">Water Heater Repair →</a>
+        <a href="/services/drain-cleaning">Drain Cleaning →</a>
+        <a href="/services/sump-pump-service">Sump Pump Service →</a>
+      </div>
+    </div>
+  </section>
+  
+  <FAQSection />
+  
+  <CTA 
+    phone={phone}
+    title="Plumbing Emergency? Don't Wait!"
+    subtitle="Our licensed plumbers are ready to help 24/7. Fast response across all of North Shore Louisiana."
+    variant="dark"
+  />
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Emergency Plumbing",
+  "provider": {
+    "@type": "Plumber",
+    "name": "North Shore Emergency Plumbing",
+    "telephone": "+1-985-555-0123",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Covington",
+      "addressRegion": "LA",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Covington, LA" },
+    { "@type": "City", "name": "Mandeville, LA" },
+    { "@type": "City", "name": "Hammond, LA" },
+    { "@type": "City", "name": "Ponchatoula, LA" }
+  ],
+  "description": "24/7 emergency plumbing services for burst pipes, major leaks, flooding, and sewage backups. Fast response across North Shore Louisiana.",
+  "offers": {
+    "@type": "Offer",
+    "priceRange": "$89 - $500+"
+  }
+})} />
+
+<style>
+  .service-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+    padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+  }
+  
+  .breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+  }
+  
+  .breadcrumb a {
+    color: white;
+  }
+  
+  .hero-content {
+    max-width: 700px;
+  }
+  
+  .service-hero h1 {
+    color: white;
+    margin: var(--spacing-md) 0;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .hero-cta .cta-button.large {
+    font-size: 1.25rem;
+    padding: var(--spacing-md) var(--spacing-2xl);
+  }
+  
+  .trust-indicators {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  
+  .service-overview {
+    background: white;
+  }
+  
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  @media (min-width: 1024px) {
+    .overview-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  .overview-content h2 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .overview-content h3 {
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .overview-content p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+  }
+  
+  .cta-card {
+    background: var(--color-accent);
+    color: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    position: sticky;
+    top: 100px;
+  }
+  
+  .cta-card h3 {
+    color: white;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .cta-card > p {
+    opacity: 0.9;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .cta-card .cta-button {
+    background: white;
+    color: var(--color-accent-dark);
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .sidebar-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  
+  .sidebar-features li {
+    padding: var(--spacing-xs) 0;
+  }
+  
+  .bg-light {
+    background: var(--color-bg);
+  }
+  
+  .process-timeline {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+  
+  .process-step {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+  }
+  
+  .step-number {
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  
+  .step-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-primary-dark);
+  }
+  
+  .step-content p {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+  
+  .pricing-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .pricing-card {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .pricing-card h3 {
+    font-size: 1.1rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .pricing-card p {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+  
+  .pricing-note {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+  
+  .services-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    justify-content: center;
+  }
+  
+  .services-links a {
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: white;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+  }
+  
+  .services-links a:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import CTA from '@/components/CTA.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const phone = "+1-985-555-0123";
+const title = "Plumbing Tips & Advice | North Shore Emergency Plumbing Blog";
+const description = "Expert plumbing tips, maintenance advice, and emergency guides for North Shore Louisiana homeowners. Stay informed and prevent costly repairs.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">›</span>
+        <span>Blog</span>
+      </nav>
+      <h1>Plumbing Tips & Expert Advice</h1>
+      <p>Helpful guides and tips from North Shore Louisiana's trusted plumbing experts</p>
+    </div>
+  </section>
+  
+  <section class="blog-listing section">
+    <div class="container">
+      {posts.length > 0 ? (
+        <div class="posts-grid grid grid-3">
+          {posts.map(post => (
+            <article class="post-card card">
+              {post.data.image && (
+                <img 
+                  src={post.data.image} 
+                  alt={post.data.title}
+                  class="post-image"
+                  loading="lazy"
+                />
+              )}
+              <div class="post-content">
+                <span class="post-category badge">{post.data.category}</span>
+                <h2>
+                  <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+                </h2>
+                <p class="post-excerpt">{post.data.description}</p>
+                <div class="post-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </time>
+                </div>
+                <a href={`/blog/${post.slug}`} class="read-more">
+                  Read More →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="no-posts">
+          <h2>Coming Soon!</h2>
+          <p>We're working on some great plumbing tips and guides. Check back soon!</p>
+        </div>
+      )}
+    </div>
+  </section>
+  
+  <CTA phone={phone} variant="accent" />
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+  }
+  
+  .breadcrumb a {
+    color: white;
+  }
+  
+  .page-header h1 {
+    color: white;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .page-header p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin: 0;
+  }
+  
+  .blog-listing {
+    background: var(--color-bg);
+  }
+  
+  .post-card {
+    overflow: hidden;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .post-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  .post-content {
+    padding: var(--spacing-lg);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .post-category {
+    align-self: flex-start;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .post-content h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .post-content h2 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  
+  .post-content h2 a:hover {
+    color: var(--color-primary);
+  }
+  
+  .post-excerpt {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    flex-grow: 1;
+  }
+  
+  .post-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .read-more {
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  .no-posts {
+    text-align: center;
+    padding: var(--spacing-3xl) 0;
+  }
+  
+  .no-posts h2 {
+    color: var(--color-primary-dark);
+  }
+  
+  .no-posts p {
+    color: var(--color-text-light);
+  }
+</style>

@@ -1,0 +1,241 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTA from '@/components/CTA.astro';
+
+const phone = "+1-985-555-0123";
+const title = "About Us | North Shore Emergency Plumbing";
+const description = "Learn about North Shore Emergency Plumbing - your trusted local plumbers serving Covington, Mandeville, Hammond, and all of North Shore Louisiana since 2010.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">›</span>
+        <span>About Us</span>
+      </nav>
+      <h1>About North Shore Emergency Plumbing</h1>
+      <p>Your trusted plumbing professionals serving the North Shore since 2010</p>
+    </div>
+  </section>
+  
+  <section class="about-content section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>North Shore Louisiana's Trusted Plumbing Experts</h2>
+          <p>For over a decade, North Shore Emergency Plumbing has been the go-to choice for homeowners and businesses across St. Tammany and Tangipahoa parishes. We understand that plumbing problems don't wait for convenient times, which is why we offer 24/7 emergency service to our community.</p>
+          
+          <p>Our team of licensed, insured plumbers brings years of experience to every job, from simple drain cleaning to complex emergency repairs. We treat every home like our own, providing honest assessments, upfront pricing, and quality workmanship you can count on.</p>
+          
+          <h3>Our Mission</h3>
+          <p>To provide fast, reliable, and affordable plumbing services to every North Shore resident. We believe everyone deserves access to quality plumbing care without the stress of hidden fees or unreliable service.</p>
+          
+          <h3>What Sets Us Apart</h3>
+          <ul class="check-list">
+            <li>Locally owned and operated since 2010</li>
+            <li>All technicians background-checked and drug-tested</li>
+            <li>Upfront, transparent pricing with no hidden fees</li>
+            <li>Fully stocked trucks for most same-day repairs</li>
+            <li>100% satisfaction guarantee on all work</li>
+            <li>Extended warranties on parts and labor</li>
+          </ul>
+        </div>
+        
+        <div class="about-sidebar">
+          <div class="stat-card">
+            <span class="stat-number">14+</span>
+            <span class="stat-label">Years in Business</span>
+          </div>
+          
+          <div class="stat-card">
+            <span class="stat-number">5,000+</span>
+            <span class="stat-label">Happy Customers</span>
+          </div>
+          
+          <div class="stat-card">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Emergency Service</span>
+          </div>
+          
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Satisfaction Guaranteed</span>
+          </div>
+          
+          <div class="certifications">
+            <h4>Licensed & Certified</h4>
+            <ul>
+              <li>Louisiana State Plumbing License</li>
+              <li>Fully Bonded & Insured</li>
+              <li>BBB Accredited Business</li>
+              <li>EPA Certified</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <CTA phone={phone} variant="primary" />
+  
+  <section class="service-areas section">
+    <div class="container">
+      <h2 class="text-center">Proudly Serving These Communities</h2>
+      <div class="areas-list">
+        <span>Covington</span>
+        <span>Mandeville</span>
+        <span>Madisonville</span>
+        <span>Hammond</span>
+        <span>Ponchatoula</span>
+        <span>Slidell</span>
+        <span>Abita Springs</span>
+        <span>Folsom</span>
+        <span>Bush</span>
+        <span>Lacombe</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+  }
+  
+  .breadcrumb a {
+    color: white;
+  }
+  
+  .page-header h1 {
+    color: white;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .page-header p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin: 0;
+  }
+  
+  .about-content {
+    background: white;
+  }
+  
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  .about-text h2 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .about-text h3 {
+    color: var(--color-primary-dark);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .about-text p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+  }
+  
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .stat-card {
+    background: var(--color-bg);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+  
+  .stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+  }
+  
+  .certifications {
+    background: var(--color-primary-dark);
+    color: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+  }
+  
+  .certifications h4 {
+    color: white;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .certifications ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .certifications li {
+    padding: var(--spacing-xs) 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  
+  .certifications li::before {
+    content: "✓ ";
+    color: var(--color-success-light);
+  }
+  
+  .service-areas {
+    background: var(--color-bg);
+    text-align: center;
+  }
+  
+  .service-areas h2 {
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-primary-dark);
+  }
+  
+  .areas-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+  }
+  
+  .areas-list span {
+    background: white;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    color: var(--color-text);
+    box-shadow: var(--shadow-sm);
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
+import { SERVICES } from '../../../data/services';
+import { CITIES } from '../../../data/locations';
+import { generateMetaTitle, generateMetaDescription, generateH1, generateFAQ } from '../../../utils/seo-generator';
+
+export async function getStaticPaths() {
+  const paths = [];
+  
+  for (const service of SERVICES) {
+    for (const city of CITIES) {
+      paths.push({
+        params: { 
+          service: service.slug,
+          city: city.slug
+        },
+        props: { service, city }
+      });
+    }
+  }
+  
+  return paths;
+}
+
+const { service, city } = Astro.props;
+
+const title = generateMetaTitle(service, city);
+const description = generateMetaDescription(service, city);
+const h1 = generateH1(service, city);
+const faq = generateFAQ(service, city);
+
+const breadcrumbs = [
+  { name: 'Services', href: '/services' },
+  { name: service.name, href: `/services/${service.slug}` },
+  { name: `${city.name}, LA`, href: Astro.url.pathname, current: true }
+];
+
+const schemaData = {
+  service,
+  city,
+  faq,
+  breadcrumbs: breadcrumbs.map(b => ({ name: b.name, item: b.href }))
+};
+---
+
+<BaseLayout 
+  title={title}
+  description={description}
+  schemaType="service-location"
+  schemaData={schemaData}
+  keywords={[...service.keywords, `plumber ${city.name}`, `${service.name} ${city.name}`]}
+>
+  <div class="bg-blue-50 py-4">
+    <Breadcrumbs crumbs={breadcrumbs} />
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative bg-slate-900 text-white py-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-900 to-slate-900 opacity-90 z-10"></div>
+    <div class="absolute inset-0 bg-[url('/images/hero-pattern.svg')] opacity-20 z-0"></div>
+    
+    <div class="container mx-auto px-4 relative z-20">
+      <div class="max-w-3xl">
+        <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold mb-4 border border-blue-500/30">
+          Serving {city.name}, {city.region}
+        </span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+          {h1}
+        </h1>
+        <p class="text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl">
+          {service.fullDescription} Available 24/7 in {city.name} for all your plumbing needs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="tel:9855550123" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all shadow-lg hover:shadow-blue-500/30 flex items-center justify-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            Call Now: (985) 555-0123
+          </a>
+          <a href="#contact" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all backdrop-blur-sm flex items-center justify-center">
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Details -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold mb-6 text-slate-800">Professional {service.name} in {city.name}</h2>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            When you need <strong>{service.name.toLowerCase()}</strong> in {city.name}, you can't afford to wait. 
+            Our local team is familiar with the plumbing challenges common to {city.region}, from historic home pipes 
+            to modern slab foundations.
+          </p>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            {city.description} We are committed to providing North Shore residents with top-tier service, 
+            transparent pricing, and quality workmanship that lasts.
+          </p>
+          
+          <ul class="space-y-3 mb-8">
+            {service.features.map(feature => (
+              <li class="flex items-center text-slate-700">
+                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                {feature}
+              </li>
+            ))}
+            <li class="flex items-center text-slate-700">
+              <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              Serving {city.zipCodes.join(", ")}
+            </li>
+          </ul>
+        </div>
+        
+        <div class="bg-slate-100 p-8 rounded-2xl border border-slate-200">
+          <h3 class="text-xl font-bold mb-4 text-slate-800">Why Choose Us in {city.name}?</h3>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <div class="bg-blue-100 p-2 rounded-lg mr-4 text-blue-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-700">Fast Response</h4>
+                <p class="text-sm text-gray-500">We are minutes away from {city.name} neighborhoods.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="bg-blue-100 p-2 rounded-lg mr-4 text-blue-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-700">Satisfaction Guaranteed</h4>
+                <p class="text-sm text-gray-500">100% committed to solving your plumbing issue.</p>
+              </div>
+            </div>
+             <div class="flex items-start">
+              <div class="bg-blue-100 p-2 rounded-lg mr-4 text-blue-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-700">Upfront Pricing</h4>
+                <p class="text-sm text-gray-500">No hidden fees, know the cost before we start.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (Localized) -->
+  <section class="py-16 bg-slate-50">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h2 class="text-3xl font-bold mb-8 text-center text-slate-800">Common Questions in {city.name}</h2>
+      
+      <div class="space-y-4">
+        {faq.map((item) => (
+          <div class="bg-white rounded-lg shadow-sm p-6 border border-slate-100">
+            <h3 class="font-bold text-lg mb-2 text-slate-800">{item.question}</h3>
+            <p class="text-gray-600">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Linking: Other Services in This City -->
+  <section class="py-12 bg-white border-t border-slate-100">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-bold mb-6 text-slate-800">Other Plumbing Services in {city.name}</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {SERVICES.filter(s => s.slug !== service.slug).map(s => (
+          <a href={`/services/${s.slug}/${city.slug}`} class="p-4 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 transition-colors text-slate-700 font-medium text-center border border-slate-100 hover:border-blue-200">
+            {s.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Linking: Nearby Cities -->
+  <section class="py-12 bg-slate-50 border-t border-slate-200">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-bold mb-6 text-slate-800">Serving {service.name} in Nearby Areas</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {CITIES.filter(c => c.slug !== city.slug).map(c => (
+          <a href={`/services/${service.slug}/${c.slug}`} class="text-gray-600 hover:text-blue-600 transition-colors flex items-center">
+            <svg class="w-4 h-4 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            {c.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="py-20 bg-blue-600 text-white text-center">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Need a Plumber in {city.name} Now?</h2>
+      <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Don't let a plumbing emergency cause water damage. We are standing by to help right now.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:9855550123" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg">
+          Call (985) 555-0123
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

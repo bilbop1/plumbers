@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import { CITIES } from '../../data/locations';
+import { SERVICES } from '../../data/services';
+
+export async function getStaticPaths() {
+  return CITIES.map(city => ({
+    params: { city: city.slug },
+    props: { city }
+  }));
+}
+
+const { city } = Astro.props;
+
+const title = `Plumber in ${city.name}, LA | North Shore Emergency Plumbing`;
+const description = `Looking for a reliable plumber in ${city.name}? We offer emergency plumbing, drain cleaning, and water heater repair in ${city.name} and ${city.region}.`;
+
+const breadcrumbs = [
+  { name: 'Locations', href: '/locations' },
+  { name: `${city.name}, LA`, href: Astro.url.pathname, current: true }
+];
+
+const schemaData = {
+  city,
+  breadcrumbs: breadcrumbs.map(b => ({ name: b.name, item: b.href }))
+};
+---
+
+<BaseLayout 
+  title={title} 
+  description={description}
+  schemaType="generic"
+  schemaData={schemaData}
+  keywords={[`plumber ${city.name}`, `emergency plumbing ${city.name}`, `water heater repair ${city.name}`]}
+>
+  <div class="bg-blue-50 py-4">
+    <Breadcrumbs crumbs={breadcrumbs} />
+  </div>
+
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl font-bold mb-6 text-slate-900">Plumbing Services in {city.name}, LA</h1>
+      <p class="text-xl text-gray-600 mb-12 max-w-3xl">
+        We are proud to serve the {city.name} community with top-rated plumbing services. 
+        Whether you have a midnight emergency or need a planned renovation, our local team is ready to help.
+      </p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {SERVICES.map(service => (
+          <a href={`/services/${service.slug}/${city.slug}`} class="group block bg-slate-50 border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-all hover:border-blue-300">
+            <h3 class="text-xl font-bold text-slate-800 group-hover:text-blue-600 transition-colors mb-2">
+              {service.name} in {city.name}
+            </h3>
+            <p class="text-gray-600 mb-4">{service.shortDescription}</p>
+            <span class="text-blue-600 font-semibold group-hover:underline flex items-center">
+              View Service 
+              <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-slate-900 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6">Serving All of {city.region}</h2>
+      <p class="mb-8 text-gray-300">
+        We cover {city.zipCodes.join(", ")} and surrounding neighborhoods in {city.name}.
+      </p>
+      <a href="tel:9855550123" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold transition-colors">
+        Call for Service in {city.name}
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

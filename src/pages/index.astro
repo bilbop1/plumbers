@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Services from '@/components/Services.astro';
+import Testimonials from '@/components/Testimonials.astro';
+import CTA from '@/components/CTA.astro';
+import FAQSection from '@/components/FAQSection.astro';
+
+const phone = "+1-985-555-0123";
+const title = "Emergency Plumber North Shore Louisiana | 24/7 Plumbing Services";
+const description = "Professional emergency plumbing services in North Shore Louisiana. Serving Covington, Mandeville, Hammond, Ponchatoula. Licensed & insured. Call now for fast response!";
+const keywords = [
+  "emergency plumber north shore louisiana",
+  "plumber covington la",
+  "24 hour plumber mandeville",
+  "emergency plumbing hammond louisiana",
+  "plumbing services ponchatoula",
+  "leak repair north shore la"
+];
+---
+
+<BaseLayout title={title} description={description} keywords={keywords}>
+  <Hero 
+    title="Emergency Plumber in North Shore Louisiana" 
+    subtitle="Fast, reliable plumbing services 24/7. Serving Covington, Mandeville, Hammond, Ponchatoula, and all of North Shore Louisiana. Licensed, insured, and ready to help."
+    phone={phone}
+  />
+  
+  <!-- Why Choose Us Section -->
+  <section class="why-choose section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Why Choose Us</span>
+        <h2>North Shore Louisiana's Trusted Plumbing Experts</h2>
+        <p>When you need a plumber, you need someone you can trust. Here's why homeowners across the North Shore choose us.</p>
+      </div>
+      
+      <div class="features-grid grid grid-4">
+        <div class="feature-card card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Response</h3>
+          <p>We arrive within 30-60 minutes for emergencies. No waiting around when you have a plumbing crisis.</p>
+        </div>
+        
+        <div class="feature-card card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Licensed & Insured</h3>
+          <p>Fully licensed Louisiana plumbers with comprehensive insurance for your peace of mind.</p>
+        </div>
+        
+        <div class="feature-card card">
+          <div class="feature-icon">💰</div>
+          <h3>Upfront Pricing</h3>
+          <p>Know exactly what you'll pay before work begins. No hidden fees or surprise charges.</p>
+        </div>
+        
+        <div class="feature-card card">
+          <div class="feature-icon">✅</div>
+          <h3>Satisfaction Guaranteed</h3>
+          <p>We stand behind our work. If you're not satisfied, we'll make it right.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <Services />
+  
+  <CTA 
+    phone={phone}
+    title="Plumbing Emergency?"
+    subtitle="Don't wait! Our North Shore plumbing team is available 24/7. Fast response across Covington, Mandeville, Hammond, and all surrounding areas."
+    variant="primary"
+  />
+  
+  <!-- Service Areas Section -->
+  <section class="service-areas section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Service Areas</span>
+        <h2>Serving All of North Shore Louisiana</h2>
+        <p>We proudly serve homeowners and businesses throughout St. Tammany and Tangipahoa parishes.</p>
+      </div>
+      
+      <div class="areas-grid grid grid-3">
+        <div class="area-card card">
+          <h3>📍 Covington</h3>
+          <p>Full plumbing services for Covington, LA and surrounding neighborhoods. Same-day service available.</p>
+        </div>
+        
+        <div class="area-card card">
+          <h3>📍 Mandeville</h3>
+          <p>Trusted plumbers in Mandeville and Old Mandeville. Emergency and scheduled appointments.</p>
+        </div>
+        
+        <div class="area-card card">
+          <h3>📍 Hammond</h3>
+          <p>Professional plumbing services for Hammond residents. Fast response times guaranteed.</p>
+        </div>
+        
+        <div class="area-card card">
+          <h3>📍 Ponchatoula</h3>
+          <p>Local plumbers serving Ponchatoula and the Strawberry Capital area with expert care.</p>
+        </div>
+        
+        <div class="area-card card">
+          <h3>📍 Madisonville</h3>
+          <p>Reliable plumbing services in Madisonville on the Tchefuncte River. 24/7 availability.</p>
+        </div>
+        
+        <div class="area-card card">
+          <h3>📍 Slidell</h3>
+          <p>Emergency and routine plumbing for Slidell and eastern St. Tammany Parish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <Testimonials />
+  
+  <FAQSection />
+  
+  <CTA 
+    phone={phone}
+    title="Ready to Solve Your Plumbing Problem?"
+    subtitle="Contact us now for fast, professional plumbing service. Free estimates for most services!"
+    variant="accent"
+  />
+</BaseLayout>
+
+<style>
+  .why-choose,
+  .service-areas {
+    background: white;
+  }
+  
+  .feature-card,
+  .area-card {
+    text-align: center;
+  }
+  
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .feature-card h3,
+  .area-card h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.1rem;
+  }
+  
+  .feature-card p,
+  .area-card p {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+const faqs: FAQ[] = [
+  {
+    question: "Do you offer 24/7 emergency plumbing services in North Shore Louisiana?",
+    answer: "Yes! We provide 24/7 emergency plumbing services across the entire North Shore area including Covington, Mandeville, Hammond, Ponchatoula, Madisonville, and all surrounding communities. Our emergency response team is always ready to help with burst pipes, severe leaks, flooding, and other urgent plumbing issues."
+  },
+  {
+    question: "How quickly can you respond to a plumbing emergency?",
+    answer: "For true emergencies, we typically arrive within 30-60 minutes depending on your location in the North Shore area. We prioritize emergency calls and have technicians stationed throughout Covington, Mandeville, and Hammond to ensure fast response times."
+  },
+  {
+    question: "What areas do you serve in Louisiana?",
+    answer: "We serve the entire North Shore of Louisiana including Covington, Mandeville, Madisonville, Hammond, Ponchatoula, Slidell, Abita Springs, Folsom, and all surrounding areas in St. Tammany and Tangipahoa parishes."
+  },
+  {
+    question: "Are your plumbers licensed and insured?",
+    answer: "Absolutely. All our plumbers are fully licensed, bonded, and insured in the state of Louisiana. We carry comprehensive liability insurance and workers' compensation coverage for your peace of mind."
+  },
+  {
+    question: "Do you provide free estimates for plumbing work?",
+    answer: "Yes, we offer free estimates for most plumbing services. For emergency calls, we provide upfront pricing before any work begins so you know exactly what to expect. No hidden fees or surprise charges."
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer: "We accept all major credit cards, debit cards, cash, and checks. For larger projects, we also offer flexible financing options to help make necessary plumbing repairs more affordable."
+  },
+  {
+    question: "How can I prevent plumbing emergencies in my home?",
+    answer: "Regular maintenance is key! We recommend annual plumbing inspections, cleaning drains regularly, knowing where your main water shutoff valve is, and addressing small leaks immediately before they become major problems. We also offer maintenance plans for North Shore homeowners."
+  }
+];
+---
+
+<section class="faq section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Get answers to common questions about our plumbing services in North Shore Louisiana.</p>
+    </div>
+    
+    <div class="faq-list">
+      {faqs.map((faq, index) => (
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>{faq.question}</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--color-bg);
+  }
+  
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .faq-item {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text);
+    list-style: none;
+    transition: background var(--transition-fast);
+  }
+  
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+  
+  .faq-question:hover {
+    background: var(--color-bg);
+  }
+  
+  .faq-icon {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    transition: transform var(--transition-normal);
+  }
+  
+  .faq-item[open] .faq-icon {
+    transform: rotate(180deg);
+  }
+  
+  .faq-item[open] .faq-question {
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .faq-answer {
+    padding: var(--spacing-lg);
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+  
+  .faq-answer p {
+    margin: 0;
+  }
+</style>

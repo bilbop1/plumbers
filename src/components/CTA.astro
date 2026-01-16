@@ -1,0 +1,143 @@
+---
+interface Props {
+  phone: string;
+  title?: string;
+  subtitle?: string;
+  variant?: 'primary' | 'accent' | 'dark';
+}
+
+const { 
+  phone, 
+  title = "Need Emergency Plumbing Help?",
+  subtitle = "We're available 24/7 for all your plumbing emergencies across North Shore Louisiana. Call now for fast, professional service.",
+  variant = 'accent'
+} = Astro.props;
+
+const variantClasses = {
+  primary: 'cta-primary',
+  accent: 'cta-accent',
+  dark: 'cta-dark'
+};
+---
+
+<section class={`cta-section ${variantClasses[variant]}`}>
+  <div class="container cta-container">
+    <div class="cta-content">
+      <h2>{title}</h2>
+      <p>{subtitle}</p>
+    </div>
+    
+    <div class="cta-actions">
+      <a href={`tel:${phone}`} class="cta-button large">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        Call {phone}
+      </a>
+      
+      <div class="cta-features">
+        <span>✓ 24/7 Availability</span>
+        <span>✓ Fast Response</span>
+        <span>✓ Licensed & Insured</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .cta-primary {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: white;
+  }
+  
+  .cta-accent {
+    background: linear-gradient(135deg, var(--color-accent-dark), var(--color-accent));
+    color: white;
+  }
+  
+  .cta-dark {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+  }
+  
+  .cta-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    align-items: center;
+    text-align: center;
+  }
+  
+  @media (min-width: 1024px) {
+    .cta-container {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+  
+  .cta-content h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: var(--spacing-sm);
+    color: inherit;
+  }
+  
+  .cta-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 500px;
+    margin: 0;
+  }
+  
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  @media (min-width: 1024px) {
+    .cta-actions {
+      align-items: flex-end;
+    }
+  }
+  
+  .cta-section .cta-button.large {
+    font-size: 1.25rem;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    background: white;
+    color: var(--color-accent-dark);
+  }
+  
+  .cta-section .cta-button.large:hover {
+    background: var(--color-bg);
+    transform: translateY(-2px);
+  }
+  
+  .cta-primary .cta-button.large {
+    color: var(--color-primary-dark);
+  }
+  
+  .cta-dark .cta-button.large {
+    color: #1a1a2e;
+  }
+  
+  .cta-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    justify-content: center;
+    font-size: 0.875rem;
+    opacity: 0.9;
+  }
+  
+  @media (min-width: 1024px) {
+    .cta-features {
+      justify-content: flex-end;
+    }
+  }
+</style>

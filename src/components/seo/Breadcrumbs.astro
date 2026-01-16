@@ -1,0 +1,31 @@
+---
+interface Props {
+  crumbs: {
+    name: string;
+    href: string;
+    current?: boolean;
+  }[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="py-4 px-4 max-w-7xl mx-auto">
+  <ol class="flex items-center space-x-2 text-sm text-gray-500">
+    <li>
+      <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+    </li>
+    {crumbs.map((crumb, index) => (
+      <li class="flex items-center">
+        <svg class="w-4 h-4 mx-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+        {crumb.current ? (
+          <span class="font-medium text-gray-900" aria-current="page">{crumb.name}</span>
+        ) : (
+          <a href={crumb.href} class="hover:text-blue-600 transition-colors">{crumb.name}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
