@@ -1,0 +1,160 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTA from '@/components/CTA.astro';
+
+const title = "Privacy Policy | North Shore Emergency Plumbing";
+const description = "Privacy Policy for North Shore Emergency Plumbing. Learn how we collect, use, and share your information when you use our lead generation service.";
+const lastUpdated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-header py-12 bg-slate-900 text-white">
+    <div class="container mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-bold mb-4">Privacy Policy</h1>
+      <p class="text-gray-400">Last Updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="section py-12 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="prose prose-lg max-w-none text-gray-700">
+        <h2>1. Introduction</h2>
+        <p>
+          Welcome to North Shore Emergency Plumbing ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal information. 
+          This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website 
+          and use our service to connect with plumbing professionals.
+        </p>
+        <p>
+          <strong>Important Notice:</strong> We are a lead generation service. Our primary function is to connect you with independent third-party plumbing contractors. 
+          By using our service, you explicitly acknowledge and agree that your information will be shared with these third-party providers to fulfill your service request.
+        </p>
+
+        <h2>2. Information We Collect</h2>
+        <h3>Personal Information</h3>
+        <p>
+          We may collect personal information that you voluntarily provide to us when you fill out a contact form or call our service number. This information may include:
+        </p>
+        <ul>
+          <li>Name</li>
+          <li>Phone number</li>
+          <li>Email address</li>
+          <li>Physical address or service location</li>
+          <li>Details about your plumbing issue</li>
+        </ul>
+
+        <h3>Usage Data</h3>
+        <p>
+          We automatically collect certain information when you visit, use, or navigate the Site. This information does not reveal your specific identity (like your name or contact information) 
+          but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, 
+          information about how and when you use our Site, and other technical information.
+        </p>
+
+        <h2>3. How We Use Your Information</h2>
+        <p>We use the information we collect or receive:</p>
+        <ul>
+          <li>To facilitate connections between you and third-party plumbing service providers.</li>
+          <li>To operate and maintain our Service.</li>
+          <li>To improve user experience and website performance.</li>
+          <li>To detect and prevent fraudulent or illegal activities.</li>
+          <li>To comply with legal obligations.</li>
+        </ul>
+
+        <h2>4. Sharing of Your Information</h2>
+        <p>
+          <strong>Service Providers:</strong> We share your personal information, specifically your contact details and service requirements, with independent third-party plumbing contractors 
+          so they can contact you regarding your service request.
+        </p>
+        <p>
+          <strong>Business Transfers:</strong> We may share or transfer your information in connection with, or during negotiations of, any merger, sale of company assets, financing, 
+          or acquisition of all or a portion of our business to another company.
+        </p>
+        <p>
+          <strong>Legal Requirements:</strong> We may disclose your information where we are legally required to do so to comply with applicable law, governmental requests, a judicial proceeding, court order, or legal process.
+        </p>
+
+        <h2>5. TCPA Consent & Telemarketing</h2>
+        <p class="bg-blue-50 p-4 border-l-4 border-blue-500 my-6">
+          By submitting your information on this website or calling our provided phone numbers, you authorize North Shore Emergency Plumbing and our partner plumbing networks/contractors 
+          to contact you regarding your service request. You agree that these parties may call or text you at the phone number you provided, including through the use of an automated dialing system, 
+          prerecorded messages, or SMS text messages, even if your number is on a state or federal Do Not Call list. Your consent is not a condition of purchase.
+        </p>
+
+        <h2>6. Cookies and Tracking Technologies</h2>
+        <p>
+          We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. Specific information about how we use such technologies 
+          and how you can refuse certain cookies is set out in our Cookie Policy.
+        </p>
+
+        <h2>7. Third-Party Websites</h2>
+        <p>
+          The Site may contain links to third-party websites and applications of interest, including advertisements and external services, that are not affiliated with us. 
+          Once you have used these links to leave the Site, any information you provide to these third parties is not covered by this Privacy Policy, and we cannot guarantee the safety and privacy of your information.
+        </p>
+
+        <h2>8. Security of Your Information</h2>
+        <p>
+          We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, 
+          please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.
+        </p>
+
+        <h2>9. Children's Privacy</h2>
+        <p>
+          We do not knowingly solicit data from or market to children under 18 years of age. By using the Site, you represent that you are at least 18 or that you are the parent or guardian of such a minor 
+          and consent to such minor dependent’s use of the Site.
+        </p>
+
+        <h2>10. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this privacy policy from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible. 
+          We encourage you to review this privacy policy frequently to be informed of how we are protecting your information.
+        </p>
+
+        <h2>11. Contact Us</h2>
+        <p>
+          If you have questions or comments about this policy, you may contact us by phone specifically regarding privacy concerns using the number listed on our website.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA phone="+1-985-555-0123" variant="primary" />
+</BaseLayout>
+
+<style>
+  /* Basic typography fixes since we might not have the full prose plugin configured */
+  .prose h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #1e293b;
+  }
+  
+  .prose h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #334155;
+  }
+  
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+  
+  .prose ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .prose strong {
+    font-weight: 600;
+    color: #0f172a;
+  }
+</style>

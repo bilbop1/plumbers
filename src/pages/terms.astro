@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTA from '@/components/CTA.astro';
+
+const title = "Terms of Service | North Shore Emergency Plumbing";
+const description = "Terms of Service for North Shore Emergency Plumbing. Read our terms regarding the use of our lead generation service connecting you with local plumbers.";
+const lastUpdated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-header py-12 bg-slate-900 text-white">
+    <div class="container mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-bold mb-4">Terms of Service</h1>
+      <p class="text-gray-400">Last Updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="section py-12 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="prose prose-lg max-w-none text-gray-700">
+        <h2>1. Agreement to Terms</h2>
+        <p>
+          These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and North Shore Emergency Plumbing ("we," "us," or "our"), 
+          concerning your access to and use of the website and services. By accessing the Site, you confirm that you have read, understood, and agreed to be bound by all of these Terms of Service. 
+          If you do not agree with all of these Terms of Service, then you are expressly prohibited from using the Site and you must discontinue use immediately.
+        </p>
+
+        <h2>2. Description of Service</h2>
+        <p class="bg-yellow-50 p-4 border-l-4 border-yellow-500 my-6">
+          <strong>Important Disclaimer:</strong> North Shore Emergency Plumbing is a marketing and lead generation service. We are not a plumbing company, and we do not provide plumbing services directly. 
+          We connect users with independent third-party plumbing contractors who provide the actual services. We do not employ these contractors, nor do we supervise or control their work.
+        </p>
+        <p>
+          Any engagement you enter into with a plumbing contractor found through our service is strictly between you and that contractor. We are not a party to any agreement between you and the service provider.
+        </p>
+
+        <h2>3. No Professional Advice or Warranty</h2>
+        <p>
+          The information provided on this Site is for general informational purposes only. While we strive to keep information accurate, we make no representations or warranties of any kind, 
+          express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics 
+          contained on the website for any purpose.
+        </p>
+        <p>
+          We do not guarantee the quality, safety, or legality of the services provided by third-party contractors. We do not endorse or recommend any specific contractor.
+        </p>
+
+        <h2>4. Limitation of Liability</h2>
+        <p>
+          To the fullest extent permitted by law, in no event will we be liable to you or any third party for any direct, indirect, consequential, exemplary, incidental, special, or punitive damages, 
+          including lost profit, lost revenue, loss of data, or other damages arising from your use of the site or your engagement with any third-party service provider found through the site.
+        </p>
+        <p>
+          We are not responsible for any damages to property, personal injury, or death resulting from the work performed by third-party contractors connected through our service.
+        </p>
+
+        <h2>5. Indemnification</h2>
+        <p>
+          You agree to defend, indemnify, and hold us harmless, including our subsidiaries, affiliates, and all of our respective officers, agents, partners, and employees, from and against any loss, 
+          damage, liability, claim, or demand, including reasonable attorneys’ fees and expenses, made by any third party due to or arising out of: (1) your use of the Site; (2) breach of these Terms of Service; 
+          (3) any dispute between you and a third-party service provider.
+        </p>
+
+        <h2>6. User Data and Privacy</h2>
+        <p>
+          By using our service, you agree to our <a href="/privacy" class="text-blue-600 hover:underline">Privacy Policy</a>, which is incorporated into these Terms. 
+          You acknowledge that your contact information will be shared with third-party service providers to fulfill your request for services.
+        </p>
+
+        <h2>7. Modifications to Terms</h2>
+        <p>
+          We reserve the right, in our sole discretion, to make changes or modifications to these Terms of Service at any time and for any reason. We will alert you about any changes by updating 
+          the "Last updated" date of these Terms of Service, and you waive any right to receive specific notice of each such change.
+        </p>
+
+        <h2>8. Governing Law</h2>
+        <p>
+          These Terms shall be governed by and defined following the laws of the State of Louisiana. North Shore Emergency Plumbing and you irrevocably consent that the courts of Louisiana 
+          shall have exclusive jurisdiction to resolve any dispute which may arise in connection with these terms.
+        </p>
+
+        <h2>9. Contact Us</h2>
+        <p>
+          To resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us via the phone number provided on the homepage.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA phone="+1-985-555-0123" variant="accent" />
+</BaseLayout>
+
+<style>
+  /* Basic typography fixes */
+  .prose h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #1e293b;
+  }
+  
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+  
+  .prose strong {
+    font-weight: 600;
+    color: #0f172a;
+  }
+</style>

@@ -30,6 +30,10 @@ const description = generateMetaDescription(service, city);
 const h1 = generateH1(service, city);
 const faq = generateFAQ(service, city);
 
+// Deterministic image selection (1-5) based on city name to keep builds consistent
+const imageIndex = (city.name.length % 5) + 1;
+const heroImage = `/images/services/${service.slug}/${imageIndex}.jpg`;
+
 const breadcrumbs = [
   { name: 'Services', href: '/services' },
   { name: service.name, href: `/services/${service.slug}` },
@@ -50,6 +54,7 @@ const schemaData = {
   schemaType="service-location"
   schemaData={schemaData}
   keywords={[...service.keywords, `plumber ${city.name}`, `${service.name} ${city.name}`]}
+  ogImage={heroImage} 
 >
   <div class="bg-blue-50 py-4">
     <Breadcrumbs crumbs={breadcrumbs} />
@@ -57,18 +62,21 @@ const schemaData = {
 
   <!-- Hero Section -->
   <section class="relative bg-slate-900 text-white py-20 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-r from-blue-900 to-slate-900 opacity-90 z-10"></div>
-    <div class="absolute inset-0 bg-[url('/images/hero-pattern.svg')] opacity-20 z-0"></div>
+    <!-- Dynamic Hero Background -->
+    <div class="absolute inset-0 z-0">
+      <img src={heroImage} alt={`${service.name} in ${city.name}`} class="w-full h-full object-cover opacity-20" />
+      <div class="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-slate-900/80"></div>
+    </div>
     
     <div class="container mx-auto px-4 relative z-20">
       <div class="max-w-3xl">
         <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold mb-4 border border-blue-500/30">
           Serving {city.name}, {city.region}
         </span>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-white">
           {h1}
         </h1>
-        <p class="text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl">
+        <p class="text-xl text-gray-200 mb-8 leading-relaxed max-w-2xl">
           {service.fullDescription} Available 24/7 in {city.name} for all your plumbing needs.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">

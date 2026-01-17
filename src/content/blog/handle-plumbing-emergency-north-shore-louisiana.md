@@ -3,7 +3,7 @@ title: "How to Handle a Plumbing Emergency in North Shore Louisiana"
 author: "North Shore Plumbing Team"
 description: "Learn what to do when a plumbing emergency strikes in your North Shore Louisiana home. Expert tips from local plumbers on how to minimize damage and when to call for help."
 pubDate: 2026-01-15
-image: "/images/blog/plumbing-emergency-tips.jpg"
+image: "/images/blog/plumbing-emergency-tips.png"
 keywords:
   - plumbing emergency north shore louisiana
   - burst pipe what to do
